@@ -7,7 +7,7 @@
 Final Image Ex: https://opensea.io/   
 
 ## Functions
-- fix price order and royalty (implemented in affondra)
+- **fixed price order and royalty** (implemented in affondra)
   - CreateItemMsg
   ```go
   type MsgCreateItem struct {
@@ -31,20 +31,45 @@ Final Image Ex: https://opensea.io/
   ```
 If someone buy an item in a market, then the person should pay for the royalty as a market fee.    
 
-- Vickrey auction 
+- **Auction** 
   - StartAuction
   ```go
   type StartAuctionMsg struct {
-	ID          string
+	AuctionID   string
 	Creator     sdk.AccAddress 
 	Denom       string         
 	NftId       string        
-	MinPrice       sdk.Coin     
+	MinPrice    sdk.Coin     
 	Affiliate   sdk.Coin       
 	Description string       
+    Expire      int64 # Block Number
   }
   ```
-- offer
+  - TenderAuction
+  ```go
+  type TenderAuctionMsg struct {
+	AuctionID   string
+	Price       sdk.Coin 
+  }
+  ```
+
+- **Offer**
+  ```go
+  type SendOfferMsg struct {
+	OfferID     string
+	ItemID      string
+	Sender      sdk.AccAddress    
+	OfferPrice  sdk.Coin     
+    Expire      int64 # Block Number
+    IsValid     bool
+  }
+  ```
+  ```go
+  type AcceptOfferMsg struct {
+	OfferID    string
+  }
+  ```
+
 
 ### Tx
 - 
