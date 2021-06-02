@@ -1,10 +1,10 @@
 # Auction Module
 
+**NFT market for Cosmos Gaming Hub**    
+Final Image Ex: https://opensea.io/  
+
 ## Requirements
 - [NFT module](https://github.com/irisnet/irismod/tree/master/modules/nft)
-
-## NFT market for Cosmos Gaming Hub
-Final Image Ex: https://opensea.io/   
 
 ## Functions
 - **fixed price order and royalty** (implemented in affondra)
